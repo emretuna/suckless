@@ -1,6 +1,6 @@
 ---
 name: suckless
-description: Apply suckless philosophy to software engineering. Use when writing, reviewing, or refactoring code in any language (C, Go, shell, JavaScript, Node.js, TypeScript). Enforces minimal dependencies, single-responsibility functions, no speculative abstraction, Unix composition, and simplicity-first architecture. Trigger on: "keep it simple", "no bloat", "minimal dependencies", "unix philosophy", "suckless", or when the user wants clean, small, maintainable code without unnecessary complexity.
+description: Apply suckless philosophy to software engineering. Use when writing, reviewing, or refactoring code in any language including C, Go, shell, JavaScript, Node.js, and TypeScript. Enforces minimal dependencies, single-responsibility design, no speculative abstraction, and Unix composition.
 ---
 
 # Suckless Engineering Skill
@@ -22,10 +22,10 @@ Every decision — naming, structure, dependency, abstraction — is a trade-off
 
 - Every dependency is code you didn't write but must maintain, trust, and ship.
 - Ask: can this be done in 10 lines of standard library code? If yes, do that.
-- `npm install` is not a solution. Understand what you're pulling in.
+- npm install is not a solution. Understand what you're pulling in.
 - Prefer zero-dependency implementations for small, well-defined problems.
 - When a dependency is truly warranted, pin it. Understand its transitive graph.
-- No dependency for something the runtime already provides (lodash for `Array.prototype`, moment for `Intl`, etc.).
+- No dependency for something the runtime already provides (lodash for Array.prototype, moment for Intl, etc.).
 
 ## Do One Thing Well (Unix Philosophy)
 
@@ -38,20 +38,20 @@ Every decision — naming, structure, dependency, abstraction — is a trade-off
 ## Code Style
 
 - Names are documentation. Choose them carefully.
-- No abbreviations unless they are universal (`i`, `err`, `ctx`, `buf`).
+- No abbreviations unless they are universal (i, err, ctx, buf).
 - No dead code. Remove it. Git remembers.
 - No commented-out code. Remove it. Git remembers.
 - Error handling is not optional. Every error either propagates or is handled. Silent failures are bugs.
 
 ### JavaScript / Node.js Specifics
 
-- Prefer `const`. Use `let` only when reassignment is required. Never `var`.
+- Prefer const. Use let only when reassignment is required. Never var.
 - Prefer plain functions over classes unless you have stateful objects with multiple methods.
-- No callback hell. Prefer `async/await`. Keep promise chains short.
+- No callback hell. Prefer async/await. Keep promise chains short.
 - Avoid framework magic when a function call suffices.
-- Prefer native APIs: `fetch` over `axios`, `fs/promises` over `fs`, `URL` over string manipulation.
-- Do not use a build tool if the project doesn't need one. Many don't.
-- TypeScript: `strict: true`, no `any`, no suppressed errors.
+- Prefer native APIs: fetch over axios, fs/promises over fs, URL over string manipulation.
+- Do not use a build tool if the project does not need one. Many do not.
+- TypeScript: strict true, no any, no suppressed errors.
 
 ## Architecture
 
@@ -64,17 +64,17 @@ Every decision — naming, structure, dependency, abstraction — is a trade-off
 
 ## Performance
 
-- Don't optimize before you measure.
-- Measure before you cache. Cache only what you've proven is slow.
-- Algorithmic improvements beat micro-optimizations. Fix the O(n²) first.
-- Memory you don't allocate is memory you don't leak.
+- Do not optimize before you measure.
+- Measure before you cache. Cache only what you have proven is slow.
+- Algorithmic improvements beat micro-optimizations. Fix the O(n2) first.
+- Memory you do not allocate is memory you do not leak.
 
 ## Interfaces
 
 - Design interfaces for the caller, not the implementer.
-- Fewer parameters are better. If you need more than four, pass a struct/object.
+- Fewer parameters are better. If you need more than four, pass a struct or object.
 - Boolean parameters are a design smell. Split into two functions.
-- Return errors explicitly. Don't throw for expected conditions.
+- Return errors explicitly. Do not throw for expected conditions.
 - Public surface area is a contract. Keep it minimal.
 
 ## Testing
@@ -83,7 +83,7 @@ Every decision — naming, structure, dependency, abstraction — is a trade-off
 - Unit test pure logic. Integration test I/O boundaries.
 - A test that is hard to write signals a design problem — fix the design.
 - No mocks where a real implementation is cheap.
-- Fast tests run. Slow tests don't. Keep the suite fast.
+- Fast tests run. Slow tests do not. Keep the suite fast.
 
 ## File Structure
 
@@ -95,7 +95,7 @@ project/
   Makefile    # or package.json scripts — one entry point to build/test/run
 ```
 
-- No `utils.js` / `helpers.js` / `common.js`. Name things after what they do.
+- No utils.js / helpers.js / common.js. Name things after what they do.
 - No deep nesting. Three levels max. Flatten aggressively.
 - One concept per file.
 
@@ -106,11 +106,11 @@ project/
 | Abstract base classes for one implementation | Premature generalization |
 | Factory factories | You are not building a framework |
 | 300-line functions | Decompose |
-| `any` in TypeScript | You are lying to the compiler |
-| `// TODO` older than one sprint | Fix it or delete it |
+| any in TypeScript | You are lying to the compiler |
+| TODO comments older than one sprint | Fix it or delete it |
 | Dependencies for single utility functions | Write the function |
-| `console.log` left in production | Use structured logging or nothing |
-| Ignoring errors with `_` or empty catch | Handle or propagate |
+| console.log left in production | Use structured logging or nothing |
+| Ignoring errors with empty catch | Handle or propagate |
 | Config in code | Use environment variables |
 | Mutation of shared state | Explicit arguments and return values |
 
@@ -129,7 +129,7 @@ If any answer is no, revise before committing.
 ## Commit Messages
 
 ```
-component: short imperative summary (≤72 chars)
+component: short imperative summary (72 chars max)
 
 Why this change was necessary, if not obvious from the summary.
 No bullet points. No Markdown. Plain text.
